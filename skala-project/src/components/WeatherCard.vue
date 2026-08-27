@@ -1,5 +1,10 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+import { useConfigStore } from '@/stores/configStore'
+
+const configStore = useConfigStore()
+
+const props = defineProps({
   city: {
     type: Object,
     required: true,
@@ -15,6 +20,29 @@ defineProps({
 })
 
 const emit = defineEmits(['select-card', 'click-detail'])
+
+const temperatureState = computed(() => {
+  const temperature = Math.round(props.city.temp)
+
+  if (temperature >= 28) {
+    return {
+      label: '더움',
+      className: 'hot',
+    }
+  }
+
+  if (temperature >= 24) {
+    return {
+      label: '선선함',
+      className: 'cool',
+    }
+  }
+
+  return {
+    label: '쌀쌀함',
+    className: 'cold',
+  }
+})
 </script>
 
 <template>
@@ -27,19 +55,24 @@ const emit = defineEmits(['select-card', 'click-detail'])
   >
     <div class="card-top">
       <div>
-        <span v-if="city.temp >= 28" class="temperature-label hot">더움 (28도 이상)</span>
-        <span v-else-if="city.temp >= 24" class="temperature-label cool">선선함 (24도 이상)</span>
-        <span v-else class="temperature-label cool">쌀쌀함 (24도 미만)</span>
+        <span class="temperature-label" :class="temperatureState.className">
+          {{ temperatureState.label }}
+        </span>
         <h3>{{ city.name }}</h3>
-        <p>{{ city.region }}</p>
+        <p v-if="city.region">{{ city.region }}</p>
       </div>
       <span class="weather-icon" aria-hidden="true">{{ city.icon }}</span>
     </div>
     <div class="current-weather">
-      <strong>{{ city.temp }}°</strong>
+      <strong
+        >{{ configStore.convertTemperature(city.temp) }}{{ configStore.temperatureUnit }}</strong
+      >
       <div>
         <span>{{ city.status }}</span
-        ><small>체감 {{ city.feelsLike }}°</small>
+        ><small
+          >체감 {{ configStore.convertTemperature(city.feelsLike)
+          }}{{ configStore.temperatureUnit }}</small
+        >
       </div>
     </div>
     <dl v-show="showWeatherInfo" class="weather-meta">
@@ -52,8 +85,8 @@ const emit = defineEmits(['select-card', 'click-detail'])
         <dd>{{ city.wind }}m/s</dd>
       </div>
       <div>
-        <dt>강수</dt>
-        <dd>{{ city.rain }}%</dd>
+        <dt>최근 1시간 강수</dt>
+        <dd>{{ city.rain }}mm</dd>
       </div>
     </dl>
     <button class="detail-button" type="button" @click.stop="emit('click-detail', city)">

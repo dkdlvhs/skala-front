@@ -14,5 +14,31 @@ import { RouterLink } from 'vue-router'
 </template>
 
 <style scoped>
-.not-found { min-height: calc(100vh - 66px); display: grid; padding: 24px; text-align: center; place-items: center; }.not-found strong { color: #74baff; font-size: 72px; }.not-found h1 { margin: 8px 0; }.not-found p { color: #6d8293; }.not-found a { display: inline-block; margin-top: 16px; padding: 11px 16px; border-radius: 10px; color: white; background: #176fba; font-weight: 800; text-decoration: none; }
+.not-found {
+  min-height: calc(100vh - 66px);
+  display: grid;
+  padding: 24px;
+  text-align: center;
+  place-items: center;
+}
+.not-found strong {
+  color: #74baff;
+  font-size: 72px;
+}
+.not-found h1 {
+  margin: 8px 0;
+}
+.not-found p {
+  color: #6d8293;
+}
+.not-found a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  color: white;
+  background: #176fba;
+  font-weight: 800;
+  text-decoration: none;
+}
 </style>

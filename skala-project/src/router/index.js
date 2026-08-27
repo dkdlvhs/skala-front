@@ -19,9 +19,33 @@ const router = createRouter({
       component: () => import('@/views/SelectCountView.vue'),
     },
     {
+      path: '/search-ranking',
+      redirect: '/select-count',
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('@/views/WeatherAboutView.vue'),
+    },
+    {
+      path: '/examples',
+      name: 'examples',
+      component: () => import ('@/views/ExampleView.vue'),
+    },
+    {
+      path: '/examples/mockup',
+      name: 'weather-mockup',
+      component: () => import ('@/WeatherMockup.vue'),
+    },
+    {
+      path: '/examples/composition',
+      name: 'weather-composition',
+      component: () => import ('@/WeatherComposition.vue'),
+    },
+    {
+      path: '/examples/component-split',
+      name: 'weather-component-split',
+      component: () => import ('@/WeatherParent.vue'),
     },
     {
       path: '/:pathMatch(.*)*',
